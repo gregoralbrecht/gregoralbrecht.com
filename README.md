@@ -12,6 +12,7 @@ It is built in public, partly by AI agents. Decisions with lasting effects are r
 - TypeScript 7, checked with Astro's experimental [content mapper](https://www.npmjs.com/package/@astrojs/ts-content-mapper)
 - oxfmt, oxlint and Stylelint
 - Playwright, axe and Lighthouse for the quality checks
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) for hosting, as static files without server code
 
 ## Commands
 
@@ -30,6 +31,17 @@ Requires Node.js 22.23.4 or newer and [pnpm](https://pnpm.io).
 | `pnpm check`      | Runs everything that CI runs                  |
 
 The tests need a browser once: `pnpm exec playwright install chromium`. To use an installed one instead, set `CHROMIUM_PATH`.
+
+## Publishing
+
+Cloudflare builds every push. A push to `main` publishes the site, and a push to any other branch gets its own preview address. Preview addresses are public, but search engines are told not to index them. The Worker is configured in [`cloudflare.config.ts`](cloudflare.config.ts), and Cloudflare runs these commands after `pnpm build`:
+
+| Command                  | What it does                      |
+| ------------------------ | --------------------------------- |
+| `pnpm deploy:production` | Publishes the built site          |
+| `pnpm deploy:preview`    | Publishes a preview of the branch |
+
+Keep Cloudflare Web Analytics off for this site. It adds a third-party script to every page, which the tests cannot see because they check the build and not the live site.
 
 ## License
 

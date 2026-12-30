@@ -1,0 +1,3 @@
+allowBuilds:
+  # A Cloudflare CLI dependency. Its install script only optimizes local startup.
+  workerd: false
