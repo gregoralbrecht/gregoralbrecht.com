@@ -34,7 +34,7 @@ The tests need a browser once: `pnpm exec playwright install chromium`. To use a
 
 ## Publishing
 
-Cloudflare builds every push. A push to `main` publishes the site, and a push to any other branch gets its own preview address. The Worker is configured in [`cloudflare.config.ts`](cloudflare.config.ts), and Cloudflare runs these commands after `pnpm build`:
+Cloudflare builds every push. A push to `main` publishes the site, and a push to any other branch gets its own preview address. Preview addresses are public, but search engines are told not to index them. The Worker is configured in [`cloudflare.config.ts`](cloudflare.config.ts), and Cloudflare runs these commands after `pnpm build`:
 
 | Command                  | What it does                      |
 | ------------------------ | --------------------------------- |
