@@ -33,5 +33,9 @@ jobs:
         id: build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
+      - run: pnpm build:storybook
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - run: pnpm test:storybook
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: pnpm test:speed
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

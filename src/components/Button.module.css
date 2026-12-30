@@ -1,0 +1,5 @@
+.button {
+  /* The smallest target that WCAG 2.2 AA allows without extra space around it. */
+  min-width: 24px;
+  min-height: 24px;
+}

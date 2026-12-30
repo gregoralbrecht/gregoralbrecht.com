@@ -1,3 +1,4 @@
 allowBuilds:
-  # A Cloudflare CLI dependency. Its install script only optimizes local startup.
+  # Storybook and Cloudflare CLI dependencies. Their install scripts only optimize local startup.
+  esbuild: false
   workerd: false

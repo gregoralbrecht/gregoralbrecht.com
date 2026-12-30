@@ -11,6 +11,7 @@ It is built in public, partly by AI agents. Decisions with lasting effects are r
 - Plain CSS
 - TypeScript 7, checked with Astro's experimental [content mapper](https://www.npmjs.com/package/@astrojs/ts-content-mapper)
 - oxfmt, oxlint and Stylelint
+- [Storybook](https://storybook.js.org) for developing and testing components
 - Playwright, axe and Lighthouse for the quality checks
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) for hosting, as static files without server code
 
@@ -18,17 +19,20 @@ It is built in public, partly by AI agents. Decisions with lasting effects are r
 
 Requires Node.js 22.23.4 or newer and [pnpm](https://pnpm.io).
 
-| Command           | What it does                                  |
-| ----------------- | --------------------------------------------- |
-| `pnpm install`    | Installs the dependencies                     |
-| `pnpm dev`        | Starts the development server                 |
-| `pnpm build`      | Builds the site into `dist/`                  |
-| `pnpm format`     | Formats all files                             |
-| `pnpm lint`       | Lints TypeScript, React and CSS               |
-| `pnpm typecheck`  | Checks types, including in Astro files        |
-| `pnpm test`       | Runs the browser tests against the built site |
-| `pnpm test:speed` | Checks the loading time of the built site     |
-| `pnpm check`      | Runs everything that CI runs                  |
+| Command                | What it does                                  |
+| ---------------------- | --------------------------------------------- |
+| `pnpm install`         | Installs the dependencies                     |
+| `pnpm dev`             | Starts the development server                 |
+| `pnpm build`           | Builds the site into `dist/`                  |
+| `pnpm storybook`       | Starts Storybook with all components          |
+| `pnpm build:storybook` | Builds Storybook into `storybook-static/`     |
+| `pnpm format`          | Formats all files                             |
+| `pnpm lint`            | Lints TypeScript, React and CSS               |
+| `pnpm typecheck`       | Checks types, including in Astro files        |
+| `pnpm test`            | Runs the browser tests against the built site |
+| `pnpm test:storybook`  | Runs every story and its tests in a browser   |
+| `pnpm test:speed`      | Checks the loading time of the built site     |
+| `pnpm check`           | Runs everything that CI runs                  |
 
 The tests need a browser once: `pnpm exec playwright install chromium`. To use an installed one instead, set `CHROMIUM_PATH`.
 

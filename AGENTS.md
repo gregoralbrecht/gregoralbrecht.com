@@ -11,6 +11,8 @@ These rules apply to everyone who changes this repository, people and AI agents 
 
 - Pages, page layouts and content are Astro. Components of the design system are React. See [ADR 1](docs/adr/0001-react-components-astro-pages.md).
 - Use React Aria hooks for interactive behavior and gestures. Do not add a second library that does the same job.
+- Give every component a story file next to it, in Storybook's CSF 4 format. Prefer one story with controls over a story for each state. Attach tests with `.test()`, so that the story itself stays untouched.
+- Keep documentation in Storybook to a sentence or two in the component's comment. Limit the props table to the props that matter.
 - Animate with CSS first, then with the Web Animations API. Do not add an animation library.
 - Hydrate a component only if it needs it, and as late as possible.
 
@@ -29,7 +31,7 @@ These rules apply to everyone who changes this repository, people and AI agents 
 - **JavaScript:** no React on pages without interactive components, and at most 100 KB compressed on any page.
 - **Speed:** Lighthouse's simulated phone shows the main content within 1 second. Content that a script adds later is not measured.
 
-The tests cover every built page automatically. Automated checks miss things, such as clickable elements without a role and motion driven by `requestAnimationFrame`. So also go through changed pages by keyboard and read the accessibility tree.
+The tests cover every built page and every story automatically, stories in light and dark mode. Automated checks miss things, such as clickable elements without a role and motion driven by `requestAnimationFrame`. So also go through changed pages by keyboard and read the accessibility tree.
 
 Never replace the native cursor or take over scrolling. Ask before overriding any other browser behavior.
 
