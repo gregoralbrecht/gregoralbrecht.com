@@ -1,54 +1,36 @@
-# Astro Starter Kit: Basics
+# gregoralbrecht.com
 
-```
-npm create astro@latest -- --template basics
-```
+The source of Gregor Albrecht's personal website.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+It is built in public, partly by AI agents. Decisions with lasting effects are recorded in [`docs/adr`](docs/adr), and the rules that people and agents follow are in [`AGENTS.md`](AGENTS.md).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+- [Astro](https://astro.build) for pages, page layouts and content, built as a static site
+- [React](https://react.dev) and [React Aria](https://react-aria.adobe.com) hooks for components
+- Plain CSS
+- TypeScript 7, checked with Astro's experimental [content mapper](https://www.npmjs.com/package/@astrojs/ts-content-mapper)
+- oxfmt, oxlint and Stylelint
+- Playwright, axe and Lighthouse for the quality checks
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+Requires Node.js 22.23.4 or newer and [pnpm](https://pnpm.io).
 
-```
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+| Command           | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| `pnpm install`    | Installs the dependencies                     |
+| `pnpm dev`        | Starts the development server                 |
+| `pnpm build`      | Builds the site into `dist/`                  |
+| `pnpm format`     | Formats all files                             |
+| `pnpm lint`       | Lints TypeScript, React and CSS               |
+| `pnpm typecheck`  | Checks types, including in Astro files        |
+| `pnpm test`       | Runs the browser tests against the built site |
+| `pnpm test:speed` | Checks the loading time of the built site     |
+| `pnpm check`      | Runs everything that CI runs                  |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The tests need a browser once: `pnpm exec playwright install chromium`. To use an installed one instead, set `CHROMIUM_PATH`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## License
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:3000`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The code is under the [WTFPL](LICENSE) and comes without any warranty. Writing, images, photos of people and testimonials have [different terms](LICENSE-CONTENT.md).

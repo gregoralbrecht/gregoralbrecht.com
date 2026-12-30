@@ -1,0 +1,21 @@
+/* Safe defaults only. Design tokens and component styles come with the design system. */
+:root {
+  color-scheme: light dark;
+
+  /* Same as the browser default, but stated so that contrast checks can read it. */
+  color: canvastext;
+  background: canvas;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  overflow-wrap: break-word;
+}
+
+main {
+  max-width: 65ch;
+  margin-inline: auto;
+}
