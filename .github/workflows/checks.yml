@@ -30,6 +30,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+        id: build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test
       - run: pnpm test:speed
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}

@@ -8,13 +8,14 @@ export default defineConfig({
   forbidOnly: Boolean(process.env["CI"]),
   reporter: "list",
   use: {
-    baseURL: "http://localhost:4321",
+    baseURL: "http://localhost:4329",
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "pnpm preview --port 4321 --ignore-lock",
-    url: "http://localhost:4321",
-    reuseExistingServer: !process.env["CI"],
+    command: "pnpm preview --port 4329 --ignore-lock",
+    url: "http://localhost:4329",
+    // Never test a running dev server by accident.
+    reuseExistingServer: false,
   },
 });

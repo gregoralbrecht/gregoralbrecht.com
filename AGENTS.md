@@ -23,20 +23,20 @@ These rules apply to everyone who changes this repository, people and AI agents 
 
 ## Quality
 
-`pnpm check` runs all of these, and CI blocks a pull request if one fails:
+`pnpm check` runs all of these. CI runs them on every pull request, and all must pass before merging:
 
 - **Accessibility:** WCAG 2.2 AA, full keyboard use with visible focus, and the same content without JavaScript.
-- **JavaScript:** none on pages without interactive components, at most 100 KB compressed on the others.
-- **Speed:** main content within 1 second on Lighthouse's simulated phone.
+- **JavaScript:** no React on pages without interactive components, and at most 100 KB compressed on any page.
+- **Speed:** Lighthouse's simulated phone shows the main content within 1 second. Content that a script adds later is not measured.
 
-The tests cover every built page automatically. Automated checks miss things, so also go through changed pages by keyboard and read the accessibility tree.
+The tests cover every built page automatically. Automated checks miss things, such as clickable elements without a role and motion driven by `requestAnimationFrame`. So also go through changed pages by keyboard and read the accessibility tree.
 
 Never replace the native cursor or take over scrolling. Ask before overriding any other browser behavior.
 
 ## Privacy
 
 - No cookies, no third-party trackers, and nothing that would need a consent banner.
-- Load nothing from other domains at runtime.
+- Load nothing from other domains at runtime. The tests check this.
 
 ## Decisions
 

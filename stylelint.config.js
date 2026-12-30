@@ -10,4 +10,15 @@ export default {
       { importFrom: ["./src/styles/global.css"] },
     ],
   },
+  overrides: [
+    {
+      files: ["**/*.module.css"],
+      rules: {
+        // Class names become properties in JavaScript.
+        "selector-class-pattern": "^[a-z][a-zA-Z0-9]*$",
+        "property-no-unknown": [true, { ignoreProperties: ["composes"] }],
+        "selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["global"] }],
+      },
+    },
+  ],
 };
