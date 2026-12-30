@@ -41,6 +41,8 @@ Cloudflare builds every push. A push to `main` publishes the site, and a push to
 | `pnpm deploy:production` | Publishes the built site          |
 | `pnpm deploy:preview`    | Publishes a preview of the branch |
 
+Keep Cloudflare Web Analytics off for this site. It adds a third-party script to every page, which the tests cannot see because they check the build and not the live site.
+
 ## License
 
 The code is under the [WTFPL](LICENSE) and comes without any warranty. Writing, images, photos of people and testimonials have [different terms](LICENSE-CONTENT.md).
